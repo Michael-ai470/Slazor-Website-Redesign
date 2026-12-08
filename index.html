@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slazor — Tech, design and speed</title>
+  <meta name="description" content="Slazor is a software and design studio. Fintech, proptech and commerce products, brand identities and training, built fast." />
+  <link rel="canonical" href="https://slazor.com/" />
+  <meta name="theme-color" content="#07090b" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Slazor" />
+  <meta property="og:url" content="https://slazor.com/" />
+  <meta property="og:title" content="Slazor — Tech, design and speed" />
+  <meta property="og:description" content="A software and design studio for products people trust with their money, homes and time." />
+  <meta property="og:image" content="https://slazor.com/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@slazorlimited" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&family=Montserrat:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body data-view="work" class="is-gated">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Entry gate: hold to enter -->
+  <div class="gate" id="gate" role="dialog" aria-label="Enter the studio">
+    <span class="gate-corner tl"></span><span class="gate-corner tr"></span><span class="gate-corner bl"></span><span class="gate-corner br"></span>
+    <button type="button" class="gate-hold" id="gate-hold" aria-describedby="gate-title">
+      <svg id="gate-mark" viewBox="-60 -66 120 132" width="92" height="100" aria-hidden="true"></svg>
+    </button>
+    <p class="gate-title" id="gate-title">Hold to enter the studio<span class="caret">_</span></p>
+    <p class="gate-sub">or hold space</p>
+  </div>
+
+  <!-- Top edge: logo left, Info + Start a project right -->
+  <header class="site-header">
+    <a class="logo" href="#/" aria-label="Slazor Limited — home">
+      <svg class="logo-mark" viewBox="11.6 13.2 37.9 38.8" width="21" height="21" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="miter"><polyline points="45.08,24.19 38.58,15.69 22.78,15.69 14.32,26.69 22.78,37.69 34.38,37.69"/><polyline points="16.28,40.99 22.78,49.49 38.58,49.49 47.04,38.49 38.58,27.49 26.98,27.49"/></g></svg>
+      <span class="logo-word">Slazor Limited</span>
+    </a>
+    <p class="top-label label" aria-hidden="true">Software · Design · Training</p>
+    <nav class="nav" aria-label="Primary">
+      <button type="button" class="pill pill--secondary" id="info-toggle" aria-expanded="false" aria-controls="info-overlay">Info</button>
+      <button type="button" class="pill pill--primary" id="start-toggle" aria-expanded="false" aria-controls="start-overlay">Start a project</button>
+    </nav>
+  </header>
+
+  <!-- Left edge: Work / About, then the project index -->
+  <aside class="rail" aria-label="Sections">
+    <div class="rail-col">
+      <p class="label">[ Nav ]</p>
+      <a href="#/" data-nav="work">Work</a>
+      <a href="#/about" data-nav="about">About</a>
+    </div>
+    <div class="rail-col rail-index">
+      <p class="label">[ Index ]</p>
+      <ol id="index-list"></ol>
+    </div>
+  </aside>
+
+  <div class="ticks" id="ticks" aria-hidden="true"></div>
+
+  <main>
+    <section class="view view-work" id="view-work" aria-live="polite">
+      <div class="work-label" id="work-label">
+        <div class="chips"><span id="w-cat"></span><span id="w-year"></span></div>
+        <h1 class="work-name" id="w-name"></h1>
+        <a class="work-view" id="w-view" href="#/">→ View project</a>
+      </div>
+    </section>
+
+    <section class="view view-about" id="view-about" hidden>
+      <div class="about">
+        <p class="label avail"><i></i> Available for new projects</p>
+        <h1 class="about-title">Fast software.<br />Sharp design.</h1>
+        <div class="about-contacts">
+          <div>
+            <p class="label">[ Email ]</p>
+            <button type="button" class="big-link" id="copy-email" data-copy="info@slazor.com">info@slazor.com</button>
+            <p class="label sub" id="copy-note">Click to copy</p>
+          </div>
+          <div>
+            <p class="label">[ WhatsApp ]</p>
+            <a class="big-link" href="https://wa.me/2349082769079" target="_blank" rel="noopener">+234 908 276 9079</a>
+            <p class="label sub">Send a message ↗</p>
+          </div>
+        </div>
+
+        <p class="label">[ Who ]</p>
+        <div class="about-copy">
+          <p>Slazor is a software and design studio. We design and build products people trust with their money, their homes and their time: wallets, trading platforms, property operations, stores and the brands around them.</p>
+          <p>We also teach. More than 45,000 people have trained with us in design, code and tech careers. We are based in Nigeria and work with teams anywhere.</p>
+        </div>
+
+        <dl class="about-list">
+          <dt class="label">Services:</dt>
+          <dd>Product design<br />Web &amp; mobile apps<br />Design systems<br />Visual identity<br />Creative development<br />Training</dd>
+          <dt class="label">Worked with:</dt>
+          <dd>Prestmit<br />Pouchers.io<br />Homevy<br />Blumefy<br />Glade<br />Prandie</dd>
+        </dl>
+
+        <div class="about-social">
+          <a class="tag" href="https://www.instagram.com/slazorlimited" target="_blank" rel="noopener">Instagram ↗</a>
+          <a class="tag" href="https://twitter.com/slazorlimited" target="_blank" rel="noopener">X ↗</a>
+          <a class="tag" href="https://www.facebook.com/slazorhub" target="_blank" rel="noopener">Facebook ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="view view-case" id="view-case" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="tagline">Tech, design and speed</p>
+    <p class="coords label" id="coords" aria-hidden="true">X 0.500 · Y 0.500</p>
+    <p class="clock label"><time id="clock-time">--:--:--</time> <span>Nigeria</span></p>
+  </footer>
+
+  <!-- Info: bright frosted sheet -->
+  <div class="sheet-overlay info-overlay" id="info-overlay" role="dialog" aria-modal="true" aria-label="About Slazor" hidden>
+    <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="info-scroll" id="info-scroll">
+    <div class="info-sheet">
+      <section class="info-block">
+        <p class="info-label">About</p>
+        <div class="info-body">
+          <p>Slazor is a software and design studio crafting products for money, homes, commerce and learning.</p>
+          <p>We are a small, fast, craft-focused team. Between the studio and its founder, we have designed for more than a million people on products such as Prestmit, Pouchers.io, Homevy, Blumefy and Prandie, and trained over 45,000 people in tech.</p>
+          <p>For enquiries, contact us at <a href="mailto:info@slazor.com">info@slazor.com</a>.</p>
+        </div>
+      </section>
+
+      <section class="info-block">
+        <p class="info-label">Pricing</p>
+        <div class="info-body">
+          <p>We price projects based on scope, complexity and timelines. The figures below are starting points, to give you a clear sense of what working with Slazor typically looks like.</p>
+        </div>
+      </section>
+
+      <div class="pricing">
+        <div class="pricing-row">
+          <div class="tier">
+            <div class="tier-head"><p class="info-label">Landing page</p><p>A focused one-pager that explains clearly and turns attention into action.</p></div>
+            <p>From 24 hours</p>
+            <div class="stack"><span>1x custom page</span><span>Contact &amp; booking</span><span>Analytics</span></div>
+            <div class="stack"><span>Design</span><span>Development</span></div>
+            <p>$1.5k+</p>
+          </div>
+          <div class="tier">
+            <div class="tier-head"><p class="info-label">Multi-page site</p><p>A digital home that makes a complex offer feel clear, connected and easy to explore.</p></div>
+            <p>2–6 weeks</p>
+            <div class="stack"><span>Custom pages</span><span>CMS setup</span><span>SEO</span></div>
+            <div class="stack"><span>Strategy</span><span>Design</span><span>Development</span></div>
+            <p>$4k+</p>
+          </div>
+        </div>
+        <div class="pricing-row">
+          <div class="tier">
+            <div class="tier-head"><p class="info-label">Product</p><p>Mobile and web apps for fintech, proptech and commerce, from research to launch.</p></div>
+            <p>8–16 weeks</p>
+            <div class="stack"><span>Research &amp; testing</span><span>Design system</span><span>iOS · Android · Web</span><span>Build &amp; launch</span></div>
+            <p>$12k+</p>
+          </div>
+          <div class="tier">
+            <div class="tier-head"><p class="info-label">Visual identity</p><p>A mark and system that gives a brand a clear, recognisable point of view.</p></div>
+            <p>2–4 weeks</p>
+            <div class="stack"><span>Logo &amp; type</span><span>Colour system</span><span>Print &amp; merchandise</span></div>
+            <p>$1k – $6k on average</p>
+          </div>
+        </div>
+        <div class="pricing-row">
+          <div class="tier">
+            <div class="tier-head"><p class="info-label">Retainer</p><p>Reserved design and development capacity each month, with fast turnarounds and a team aligned with your roadmap.</p></div>
+            <div class="stack"><span>$2.5k/m for design only</span><span>$3k/m for dev only</span><span>$5k/m for design and dev</span></div>
+          </div>
+          <div class="tier">
+            <div class="tier-head"><p class="info-label">Training</p><p>Cohorts and in-house sessions in product design, web development and tech careers.</p></div>
+            <div class="stack"><span>From $150 per person</span><span>Team sessions on request</span></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="info-block">
+        <p class="info-label">Numbers</p>
+        <div class="info-body numbers">
+          <div><b>1M+</b><span>people use products we have designed</span></div>
+          <div><b>45K+</b><span>people trained in design and tech</span></div>
+          <div><b>67 → 5,120</b><span>Prandie paying customers after research</span></div>
+          <div><b>250+</b><span>solutions shipped to date</span></div>
+        </div>
+      </section>
+
+      <section class="info-block">
+        <p class="info-label">Focus</p>
+        <div class="info-body">
+          <div class="stack"><span>Product Design</span><span>User Research</span><span>Design Systems</span><span>Mobile Apps (iOS, Android)</span><span>Web Apps &amp; Dashboards</span><span>Websites &amp; Landing Pages</span><span>Visual Identity</span><span>Illustration</span><span>Motion Design</span><span>Creative Development (WebGL/ThreeJS)</span><span>Accessibility (WCAG 2.2)</span><span>Training</span></div>
+        </div>
+      </section>
+
+      <section class="info-block">
+        <p class="info-label">Milestones</p>
+        <div class="info-body">
+          <div class="stack"><span>Homevy — Best Short-Term Rental Management Company in Dubai, 2026</span><span>Pouchers.io — $500K pre-seed</span><span>Prandie — JICA incubation</span></div>
+        </div>
+      </section>
+
+      <section class="info-block">
+        <p class="info-label">Contact</p>
+        <div class="info-body">
+          <div class="stack">
+            <a href="mailto:info@slazor.com">Mail</a>
+            <a href="https://wa.me/2349082769079" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://www.instagram.com/slazorlimited" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://twitter.com/slazorlimited" target="_blank" rel="noopener">X.com</a>
+            <a href="https://tngafrica.com/" target="_blank" rel="noopener">TNG Africa Foundation</a>
+          </div>
+        </div>
+      </section>
+
+      <p class="info-footnote">©<span class="year">2026</span> Slazor Limited, All rights reserved.</p>
+    </div>
+    </div>
+  </div>
+
+  <!-- Start a project: pick a time, then tell us about it -->
+  <div class="sheet-overlay booking-overlay" id="start-overlay" role="dialog" aria-modal="true" aria-label="Book an intro call" hidden>
+    <div class="booking" id="booking" data-step="pick">
+      <aside class="bk-info">
+        <span class="bk-avatar"><svg viewBox="11.6 13.2 37.9 38.8" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="miter"><polyline points="45.08,24.19 38.58,15.69 22.78,15.69 14.32,26.69 22.78,37.69 34.38,37.69"/><polyline points="16.28,40.99 22.78,49.49 38.58,49.49 47.04,38.49 38.58,27.49 26.98,27.49"/></g></svg></span>
+        <p class="bk-org">Slazor</p>
+        <h2 class="bk-title">Project intro</h2>
+        <p class="bk-desc">A short chat about your project and how Slazor can help.</p>
+        <ul class="bk-meta">
+          <li class="bk-when" id="bk-when" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg><span id="bk-when-text"></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>30m</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2" /><path d="M15.5 10.5 21 7.5v9l-5.5-3" /></svg>Google Meet</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17" /></svg><label class="bk-tz"><span class="sr">Time zone</span><select id="bk-tz"></select></label></li>
+        </ul>
+      </aside>
+
+      <section class="bk-cal" aria-label="Choose a day">
+        <div class="bk-cal-head">
+          <p class="bk-month" id="bk-month"></p>
+          <div>
+            <button type="button" class="bk-nav" id="bk-prev" aria-label="Previous month">‹</button>
+            <button type="button" class="bk-nav" id="bk-next" aria-label="Next month">›</button>
+          </div>
+        </div>
+        <div class="bk-dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div class="bk-days" id="bk-days" role="grid"></div>
+      </section>
+
+      <section class="bk-slots" aria-label="Choose a time">
+        <div class="bk-slots-head">
+          <p id="bk-day-label"></p>
+          <div class="bk-fmt" role="group" aria-label="Time format">
+            <button type="button" data-fmt="12">12h</button><button type="button" data-fmt="24" class="is-on">24h</button>
+          </div>
+        </div>
+        <div class="bk-slot-list" id="bk-slot-list"></div>
+      </section>
+
+      <form class="bk-form" id="bk-form" novalidate>
+        <label class="bk-field"><span>Your name *</span><input name="name" autocomplete="name" required /></label>
+        <label class="bk-field"><span>Email address *</span><input name="email" type="email" autocomplete="email" required /></label>
+        <label class="bk-field"><span>Your website</span><input name="website" type="url" inputmode="url" placeholder="https://" /></label>
+        <label class="bk-field"><span>What is your budget range for this project? *</span>
+          <select name="budget" required>
+            <option value="">Select a range</option>
+            <option>Under $2,000</option>
+            <option>$2,000 – $5,000</option>
+            <option>$5,000 – $15,000</option>
+            <option>$15,000 – $40,000</option>
+            <option>$40,000+</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label class="bk-field"><span>Give us a brief intro to your project. *</span><textarea name="intro" rows="4" required placeholder="Briefly describe your project, and anything that will help us during the call."></textarea></label>
+        <div class="bk-guests" id="bk-guests" hidden><label class="bk-field"><span>Guest emails</span><input name="guests" placeholder="name@company.com, …" /></label></div>
+        <button type="button" class="bk-add" id="bk-add-guests"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M18.5 8v6M15.5 11h6" /></svg>Add guests</button>
+        <p class="bk-error" id="bk-error" role="alert"></p>
+        <p class="bk-note">Slazor uses your details only to arrange this call.</p>
+        <div class="bk-actions"><button type="button" class="bk-back" id="bk-back">Back</button><button type="submit" class="bk-confirm">Confirm</button></div>
+      </form>
+
+      <section class="bk-done" aria-live="polite">
+        <p class="bk-done-mark">✓</p>
+        <h3>Request sent</h3>
+        <p id="bk-done-text"></p>
+        <div class="bk-actions"><a class="bk-back" id="bk-ics" download="slazor-intro.ics">Add to calendar</a><button type="button" class="bk-confirm" data-close>Done</button></div>
+      </section>
+    </div>
+    <p class="bk-foot label">Slazor booking</p>
+  </div>
+
+  <noscript><p class="noscript">Slazor is a software and design studio. Email info@slazor.com.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
